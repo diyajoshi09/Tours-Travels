@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Booking Form</title>
+	<link rel="icon" type="image/png" href="tour.png" />
+	<link rel="stylesheet" href="booknow.css">
+	<link rel="stylesheet" href="bootstrap-5.3.1-dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css">
+	<script src="bootstrap-5.3.1-dist/js/bootstrap.bundle.min.js"></script>
+	<script crossorigin="anonymous" src="https://code.jquery.com/jquery-latest.min.js"></script>
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<script>
+		function addDaysToDate(initialDate, daysToAdd) 
+		{
+			const initialDateMilliseconds = Date.parse(initialDate);
+			const daysInMilliseconds = daysToAdd * 24 * 60 * 60 * 1000;
+			const newDateMilliseconds = initialDateMilliseconds + daysInMilliseconds;
+			const newDate = new Date(newDateMilliseconds);
+			return newDate;
+		}
+		function Trip()
+		{
+			if(document.getElementById("inputTour").value == 1) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 4;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+			else if(document.getElementById("inputTour").value == 2) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 6;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+			else if(document.getElementById("inputTour").value == 3) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 6;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+			else if(document.getElementById("inputTour").value == 4) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 4;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+			else if(document.getElementById("inputTour").value == 5) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 9;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+			else if(document.getElementById("inputTour").value == 6) 
+			{
+				const initialDate = document.getElementById("date_one").value;
+				const daysToAdd = 7;
+				const result = addDaysToDate(initialDate, daysToAdd);
+				const formattedDate = result.toISOString().split('T')[0];
+				document.getElementById("date_two").value = formattedDate;
+			}
+		}
+		function isValidEmail(email) 
+		{
+    		const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    		return emailPattern.test(email);
+		}
+		function booknow() 
+		{
+			var phone_pattern = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
+			var name_pattern = /^[A-Za-z]+$/;
+			if (document.getElementById("checkbx").checked == true && document.getElementById("validationDefault01").value && document.getElementById("validationDefault02").value && document.getElementById("inputEmail4").value && document.getElementById("inputMobile").value && document.getElementById("inputAge").value && document.getElementById("inputTour").value && document.getElementById("date_one").value && document.getElementById("inputAddress").value && document.getElementById("inputState").value && document.getElementById("inputCity").value && document.getElementById("inputGender").value) 
+			{
+				if (document.getElementById("inputAge").value <= 99 && document.getElementById("inputAge").value > 0) 
+				{
+					if ((document.getElementById("inputMobile").value.match(phone_pattern))) 
+					{
+						if(document.getElementById("inputEmail4").value)
+						{
+							const email = document.getElementById("inputEmail4").value;
+    						if (!isValidEmail(email)) 
+							{
+        						alert("Please enter a valid email address");
+        						return;
+							}
+							if(document.getElementById("validationDefault01").value.match(name_pattern))
+							{
+								if(document.getElementById("validationDefault02").value.match(name_pattern))
+								{
+									$('#paymodal').modal('show');
+									if(document.getElementById("inputTour").value == 1)
+									{
+										document.getElementById("Amount").value = 27000;
+									}
+									else if(document.getElementById("inputTour").value == 2)
+									{
+										document.getElementById("Amount").value = 30000;
+									}
+									else if(document.getElementById("inputTour").value == 3)
+									{
+										document.getElementById("Amount").value = 60000;
+									}
+									else if(document.getElementById("inputTour").value == 4)
+									{
+										document.getElementById("Amount").value = 35000;
+									}
+									else if(document.getElementById("inputTour").value == 5)
+									{
+										document.getElementById("Amount").value = 67000;
+									}
+									else if(document.getElementById("inputTour").value == 6)
+									{
+										document.getElementById("Amount").value = 31000;
+									}
+								}
+								else
+								{
+									alert("Please enter valid last name")
+								}
+							}
+							else
+							{
+								alert("Please enter valid first name");
+							}
+						}
+						else
+						{
+							alert("Please enter valid email id");
+						}
+					}
+					else 
+					{
+						alert("Please enter valid mobile number");
+					}
+				}
+				else 
+				{
+					alert("Please enter valid age");
+				}
+			}
+			else
+			{
+				alert("Please fill all details");
+			}
+		}
+		function paynow() {
+			var card_pattern = /^\(?([0-9]{4})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
+			var name_pattern = /^[A-Za-z]+$/;
+			var cvv_pattern = /^[0-9]{3}$/;
+			if (document.getElementById("NameOnCard").value && document.getElementById("CardNumber").value && document.getElementById("CardCVV632").value && document.getElementById("ExpMonth").value && document.getElementById("ExpYear").value)
+			 {
+				if ((document.getElementById("CardNumber").value.match(card_pattern)))
+				 {
+					if ((document.getElementById("CardCVV632").value.match(cvv_pattern)))
+					 {
+						if(document.getElementById("NameOnCard").value.match(name_pattern))
+						{
+							if(document.getElementById("ExpMonth").value <= 12 && document.getElementById("ExpMonth").value > 0)
+							{
+								if(document.getElementById("ExpYear").value >= 2023 && document.getElementById("ExpYear").value > 0)
+								{
+									alert("Your ticket is booked..!!");
+								}
+								else
+								{
+									alert("Please enter valid year");
+								}
+							}
+							else
+							{
+								alert("Please enter valid month");
+							}
+						}
+						else
+						{
+							alert("Please enter valid name");
+						}
+					}
+					else {
+						alert("Please enter valid CVV nuumber");
+					}
+				}
+				else {
+					alert("Please enter valid card number");
+				}
+
+			}
+			else {
+				alert("Please fill all details");
+			}
+		}
+	</script>
+	<style>
+		body {
+			background-color: grey;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container-fluid bg-dark text-light py-3">
+		<header class="text-center">
+			<h1 class="display-6">Welcome to our page</h1>
+		</header>
+	</div>
+	<section class="container my-2 bg-dark w-50 text-light p-2">
+		<form class="row g-3 p-3">
+			<div class="col-md-4">
+				<label for="validationDefault01" class="form-label">First name</label>
+				<input type="text" class="form-control" id="validationDefault01" required>
+			</div>
+			<div class="col-md-4">
+				<label for="validationDefault02" class="form-label">Last name</label>
+				<input type="text" class="form-control" id="validationDefault02" required>
+			</div>
+			<div class="col-md-4">
+				<label for="inputEmail4" class="form-label">Email</label>
+				<input type="email" class="form-control" id="inputEmail4" required>
+			</div>
+			<div class="col-md-4">
+				<label for="inputMobile" class="form-label">Mobile Number</label>
+				<input type="text" class="form-control" id="inputMobile" placeholder="1234567890" required>
+			</div>
+			<div class="col-md-4">
+				<label for="inputAge" class="form-label">Age</label>
+				<input type="number" class="form-control" id="inputAge" required>
+			</div>
+			<div class="col-md-4">
+				<label for="inputGender" class="form-label">Gender</label>
+				<select name="Gender" id="inputGender" class="form-select form-control" required>
+					<option value="">Choose...</option>
+					<option value="1">Male</option>
+					<option value="2">Female</option>
+					<option value="3">Others</option>
+				</select>
+			</div>
+			<div class="col-12">
+				<label for="inputTour" class="form-label">Tour</label>
+				<select name="Tour" id="inputTour" class="form-select form-control" required>
+					<option value="">Choose...</option>
+					<option value="1">Goa</option>
+					<option value="2">Gujarat</option>
+					<option value="3">Kashmir</option>
+					<option value="4">Mumbai</option>
+					<option value="5">Rajasthan</option>
+					<option value="6">Uttar Pradesh</option>
+				</select>
+			</div>
+			<div class="col-md-6">
+				<label for="date_one" class="form-label">Departure Date</label>
+				<input type="date" class="form-control" id="date_one" oninput="Trip()" required>
+			</div>
+			<div class="col-md-6">
+				<label for="date_two" class="form-label">Arrival Date</label>
+				<input type="date" class="form-control" id="date_two" disabled>
+			</div>
+			<div class="col-12">
+				<label for="inputAddress" class="form-label">Address</label>
+				<input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St" required>
+			</div>
+			<div class="col-md-6">
+				<label for="inputCity" class="form-label">City</label>
+				<input type="text" class="form-control" id="inputCity" required>
+			</div>
+			<div class="col-md-6">
+				<label for="inputState" class="form-label">State</label>
+				<input type="text" class="form-control" id="inputState" required>
+			</div>
+			<div class="col-12">
+				<div class="form-check">
+					<input class="form-check-input" type="checkbox" id="checkbx" required>
+					I agree on <a href="#tmodal" data-bs-toggle="modal">Terms-&-conditions</a>
+				</div>
+			</div>
+			<div class="col-12">
+				<button type="button" class="btn btn-primary" onclick="booknow()" id="myBtn">
+					Book Now
+				</button>
+
+				<a class="btn btn-danger " href="project.html" role="button">Back</a>
+			</div>
+		</form>
+	</section>
+	<div class="container">
+		<div class="modal" id="tmodal">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3 class="modal-title">
+							Terms & conditions
+						</h3>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body">
+						All cancellations must be made in writing to us at least a month prior to the date of arrival of
+						the client. We levy the following cancellation charges.<br>
+						» 10% of the total amount if the booking is cancelled 30 days prior<br>
+						» 25% of the total amount if the booking is cancelled 15 days prior<br>
+						» 50% of the total amount if the booking is cancelled 07 days prior<br>
+						» 100% cancellation in case of no show<br>
+						Please note that cost of the vehicle (car / coaches with the driver) does not include extra
+						usage of vehicle like after transfer or<br> after sightseeing until or unless it is mentioned in
+						the itinerary.<br>
+						The Company shall, in no circumstances whatsoever be liable to the client or any person
+						travelling with him or her for:<br> Any death, personal injury, sickness accidents, loss delay,
+						discomfort, increased expenses, consequential loss and / or damage or theft howsoever caused
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-danger" data-bs-dismiss="modal">close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="modal" id="paymodal">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3 class="modal-title"></h3>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body">
+						<div class="wrapper">
+							<h2>Payment Form</h2>
+							<form>
+								<h4>Account</h4>
+								<div class="input_group">
+									<div class="input_box">
+										<input type="text" placeholder="Name on Card" required class="name"
+											id="NameOnCard">
+										<i class="fa fa-user icon"></i>
+									</div>
+								</div>
+								<div class="input_group">
+									<div class="input_box">
+										<h4>Payment Details</h4>
+										<input type="radio" name="pay" class="radio" id="bc1" checked>
+										<label for="bc1"><span><i class="fa fa-cc-visa"></i>Credit Card</span></label>
+										<input type="radio" name="pay" class="radio" id="bc2">
+										<label for="bc2"><span><i class="fa fa-cc-paypal"></i>Paypal</span></label>
+									</div>
+								</div>
+								<div class="input_group">
+									<div class="input_box">
+										<input type="tel" class="name" placeholder="Card Number 1111-2222-3333-4444"
+											id="CardNumber" required>
+										<i class="fa fa-credit-card icon"></i>
+									</div>
+								</div>
+								<div class="input_group">
+									<div class="input_box">
+										<input type="password" class="name" placeholder="Card CVV 632" id="CardCVV632"
+											required>
+										<i class="fa fa-user icon"></i>
+									</div>
+								</div>
+								<div class="input_group">
+									<div class="input_box">
+										<div class="input_box">
+											<input type="number" placeholder="Exp Month" required class="name"
+												id="ExpMonth"><i class="fa fa-calendar icon" aria-hidden="true"></i>
+										</div>
+									</div>
+									<div class="input_box">
+										<input type="number" placeholder="Exp Year" required class="name" id="ExpYear">
+										<i class="fa fa-calendar-o icon" aria-hidden="true"></i>
+									</div>
+								</div>
+								<div class="input_box">
+									<input type="text" placeholder="Enter Amount" class="name" id="Amount" disabled><i
+										class="fa fa-money icon" aria-hidden="true"></i>
+								</div>
+								<div class="input_group">
+									<div class="input_box">
+										<button type="submit" onclick="paynow()">PAY NOW</button>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-danger" data-bs-dismiss="modal">close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

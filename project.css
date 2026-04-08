@@ -1,0 +1,299 @@
+body 
+{
+    overflow: hidden visible;
+    
+}
+
+.bg-image 
+{
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)), url(dark-nature.jpg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+#home 
+{
+    height: 100%;
+}
+
+#home .effct 
+{
+    text-align: center;
+    padding: 68px;
+}
+
+.chngeffct::after 
+{
+    content: "Uttar Pradesh";
+    color: yellow;
+    text-shadow: 0px 1px 1px black;
+    animation: changetxt 10s infinite linear;
+}
+
+@keyframes changetxt 
+{
+    0% {
+        content: "Places Like";
+    }
+
+    10% {
+        content: "Goa";
+    }
+
+    20% {
+        content: "Gujarat";
+    }
+
+    30% {
+        content: "Kashmir";
+    }
+
+    40% {
+        content: "Mumbai";
+    }
+
+    50% {
+        content: "Rajasthan";
+    }
+}
+
+#home .effct h3 
+{
+    color: white;
+    text-shadow: 0px 1px 1px white;
+    font-size: 40px;
+    font-weight: 500;
+}
+
+#home .effct h1 
+{
+    color: white;
+    font-size: 40px;
+    font-weight: 500;
+
+}
+
+#navigtn .nav-item .nav-link:hover 
+{
+    background-color: antiquewhite;
+    color: red;
+}
+
+nav 
+{
+    background-color: white;
+}
+
+.nav-item 
+{
+    padding-left: 30px;
+    color: black;
+    font-weight: bold;
+}
+
+#home marquee 
+{
+    padding-top: 100px;
+}
+
+#home h2 
+{
+    color: white;
+    text-align: center;
+    font-family: Viner Hand Itc;
+}
+
+#home p 
+{
+    color: white;
+    font-size: 17px;
+}
+
+footer 
+{
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    background-size: 85%;
+}
+
+#home section 
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#home ul 
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#home li 
+{
+    list-style: none;
+    padding: 0px 20px;
+    font-size: 17px;
+}
+
+#home div 
+{
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-right: 120px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#feature 
+{
+    justify-content: space-between;
+    background-size: 1366px;
+    color: white;
+    padding-top: 30px;
+}
+
+#imgeffect:hover
+{
+    transform: scale(0.9);
+}
+
+#imgeffect
+{
+    transition: transform .5s;
+}
+
+#btneffect:hover
+{
+    transform: scale(1.1);
+}
+
+#btneffect
+{
+    transition: transform .5s;
+}
+
+.heading 
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 20px auto;
+    background-color: #f2f2f2;
+}
+
+.heading p 
+{
+    font-size: 18px;
+    color: black;
+    margin-bottom: 10px;
+}
+
+.heading marquee 
+{
+    font-family: "Forte", "Times", "serif";
+    font-size: 30px;
+    font-family: "Forte", "Times", "serif";
+}
+
+.heading h1 
+{
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+
+#gallery figcaption 
+{
+    font-size: 30px;
+    color: black;
+}
+
+#reviews 
+{
+    background-color: whitesmoke;
+    color: black;
+    background-size: 1366px;
+}
+
+#feedback 
+{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+    
+#feedback .container 
+{
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #e8e1db;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+    
+#feedback h1 
+{
+    text-align: center;
+}
+
+#feedback .form-label 
+{
+    font-weight: bold;
+    font-size: 20px;
+    font-family:Bookman Old Style;
+}
+
+#feedback .rating 
+{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#feedback .rating input 
+{
+    display: none;
+}
+
+#feedback .rating label 
+{
+    font-size: 30px;
+    margin: 0 10px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+#feedback .rating input:checked+label 
+{
+    color: #f39c12;
+}
+
+#feedback .btn-submit 
+{
+    display: block;
+    width: 100%;
+}
+
+#contact 
+{
+    height:auto;
+}
+
+#clients 
+{
+    height: 100%;
+}
+
+#clients .row 
+{
+    padding-top: 25px;
+}
